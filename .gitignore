@@ -1,0 +1,9 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+# Archivos de trabajo pesados (no subir)
+*.psd
+*.ai
+*.kra
+*.zip
