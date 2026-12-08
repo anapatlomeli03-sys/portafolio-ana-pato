@@ -23,7 +23,7 @@ LAYOUT dobles páginas con línea de doblez, bloques pequeños en esquinas, much
   --script:'Mrs Saint Delafield',cursive; --serif:'Cormorant Garamond','EB Garamond',Georgia,serif;
   --mono:'DM Mono','IBM Plex Mono',ui-monospace,monospace; --grot:'Instrument Sans','Hanken Grotesk',system-ui,sans-serif;
   /* medidas de los espacios de ilustración: escritorio 1440 */
-  --pad:48px; --gap:24px; --hero-w:560px; --thumb-w:280px; --cover-w:840px; --about-w:320px; --contact-w:280px; --book-w:260px; --book-sq:300px; --ticket-w:236px; --page-w:480px; --vid-w:880px; --frame-w:320px;
+  --pad:48px; --gap:24px; --hero-w:560px; --thumb-w:280px; --cover-w:840px; --about-w:380px; --contact-w:280px; --book-w:260px; --book-sq:300px; --ticket-w:236px; --page-w:480px; --vid-w:880px; --frame-w:320px;
   --ease:cubic-bezier(.22,.61,.24,1);
   /* tokens de modo (claro) */
   --ink:#3A1F17; --ink2:#232224; --paper:#F7F3F1; --bg:#F7F3F1; --bgc:247,243,241; --glow:245,214,228; --glow2:237,184,204;
@@ -56,9 +56,9 @@ body{transition:background-color .8s var(--ease),color .8s var(--ease)}
 .mode .sun{display:none}
 :root[data-mode=dark] .mode .sun{display:block}:root[data-mode=dark] .mode .moon{display:none}
 .mode.spin svg{transform:rotate(180deg) scale(.8)}
-@media (max-width:1279px){:root{--ticket-w:212px;--pad:40px;--gap:16px;--hero-w:440px;--thumb-w:224px;--cover-w:600px;--about-w:260px;--contact-w:220px;--book-w:220px;--book-sq:250px;--page-w:420px;--vid-w:620px;--frame-w:256px}}
-@media (max-width:899px){:root{--pad:32px;--gap:24px;--hero-w:400px;--thumb-w:300px;--cover-w:calc(100vw - 64px);--about-w:250px;--contact-w:200px;--book-w:200px;--book-sq:230px;--page-w:340px;--vid-w:calc(100vw - 64px);--frame-w:240px}}
-@media (max-width:599px){:root{--ticket-w:200px;--book-sq:270px;--pad:24px;--gap:14px;--hero-w:calc(100vw - 48px);--thumb-w:224px;--cover-w:calc(100vw - 48px);--about-w:min(260px,calc(100vw - 48px));--contact-w:160px;--book-w:200px;--page-w:calc((100vw - 48px)/2);--vid-w:calc(100vw - 48px);--frame-w:200px}}
+@media (max-width:1279px){:root{--ticket-w:212px;--pad:40px;--gap:16px;--hero-w:440px;--thumb-w:224px;--cover-w:600px;--about-w:310px;--contact-w:220px;--book-w:220px;--book-sq:250px;--page-w:420px;--vid-w:620px;--frame-w:256px}}
+@media (max-width:899px){:root{--pad:32px;--gap:24px;--hero-w:400px;--thumb-w:300px;--cover-w:calc(100vw - 64px);--about-w:290px;--contact-w:200px;--book-w:200px;--book-sq:230px;--page-w:340px;--vid-w:calc(100vw - 64px);--frame-w:240px}}
+@media (max-width:599px){:root{--ticket-w:200px;--book-sq:270px;--pad:24px;--gap:14px;--hero-w:calc(100vw - 48px);--thumb-w:224px;--cover-w:calc(100vw - 48px);--about-w:min(300px,calc(100vw - 48px));--contact-w:160px;--book-w:200px;--page-w:calc((100vw - 48px)/2);--vid-w:calc(100vw - 48px);--frame-w:200px}}
 
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
@@ -145,15 +145,23 @@ section{position:relative}
 .fold{position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,rgba(var(--line),var(--fold-op)) 12%,rgba(var(--line),var(--fold-op)) 88%,transparent);z-index:1;pointer-events:none}
 
 /* ——— HERO ——— */
-.hero{min-height:max(100svh,820px);padding:150px var(--pad) 60px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) var(--hero-w) 170px;gap:44px;align-items:start}
-.hero .h-left{position:relative;z-index:3;display:grid;gap:56px;max-width:280px;padding-top:30px}
-.hero .hero-ph{width:var(--hero-w);z-index:2}
-.hero .h-meta{position:relative;z-index:3;padding-top:30px}
-.hero .h-meta p{margin:0 0 22px}
-.hero h1.giant{position:absolute;z-index:4;left:-2.5vw;bottom:7%;font-size:clamp(96px,15vw,236px);mix-blend-mode:var(--blend);pointer-events:none}
-.hero .hero-role{position:absolute;right:var(--pad);bottom:calc(7% + clamp(30px,4.6vw,74px));white-space:nowrap;margin:0;text-align:right;z-index:3}
-.hero .n00{position:absolute;right:var(--pad);bottom:44px;font-size:clamp(70px,9vw,150px);z-index:3}
-.hero .scroll-cue{position:absolute;left:var(--pad);bottom:44px;z-index:3}
+.hero{position:relative;height:118svh;min-height:620px;overflow:hidden;padding:0}
+.hero .hero-ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:0}
+.hero .hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .hero-ph .ph-l{left:var(--pad);right:auto;bottom:auto;top:96px}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--bgc),.55) 0%,rgba(var(--bgc),0) 26%,rgba(var(--bgc),0) 58%,rgba(var(--bgc),.7) 100%)}
+.hero-title{position:absolute;z-index:3;left:50%;top:81svh;transform:translate(-50%,-50%);margin:0;font-size:clamp(110px,17vw,300px);line-height:1.15;padding:.12em .3em;white-space:nowrap;text-shadow:0 2px 30px rgba(var(--shade),.35)}
+/* trazo rápido de izquierda a derecha: una máscara con borde suave que avanza como la punta de una pluma */
+.hero-title .pen{display:inline-block;padding:.45em .35em;margin:-.45em -.35em;-webkit-mask-image:linear-gradient(90deg,#000 0 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 0 46%,transparent 54%);
+  -webkit-mask-size:220% 100%;mask-size:220% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hero-title.go .pen{animation:pen 1.5s cubic-bezier(.55,.1,.3,1) .35s forwards}
+@keyframes pen{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.hero-meta{position:absolute;z-index:3;bottom:calc(18svh + 34px);margin:0}
+.hero-l{left:var(--pad)}.hero-r{right:var(--pad);text-align:right}
+.intro{position:relative;padding:clamp(70px,9vw,130px) var(--pad) 10px}
+.intro-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(30px,6vw,120px);align-items:end;max-width:1100px}
+.intro .just.sm{margin:0}
 
 /* ——— ribbon (texto en onda) ——— */
 .ribbon{height:clamp(120px,14vw,210px);margin:20px 0}
@@ -216,6 +224,12 @@ section{position:relative}
 
 /* ——— about ——— */
 .about{padding:130px var(--pad) 210px;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*2);overflow:hidden}
+/* contact se apila encima de about: about se queda fijo (sticky) mientras contact sube y lo tapa */
+.about{position:sticky;top:var(--stick-top,0px);transform-origin:50% 100%;transform:scale(calc(1 - var(--cover,0) * .06));will-change:transform}
+.about::after{content:"";position:absolute;inset:0;background:#0E0D0F;opacity:calc(var(--cover,0) * .55);pointer-events:none;z-index:9}
+:root:not([data-mode=dark]) .about::after{background:#3A1F17;opacity:calc(var(--cover,0) * .3)}
+:root:not([data-mode=dark]) .about{background:var(--bg)}
+.contact{position:relative;min-height:100svh;box-shadow:0 -30px 60px rgba(0,0,0,.18)}
 .about .left{position:relative;display:flex;justify-content:flex-end;align-items:flex-start}
 .about .portrait{width:var(--about-w)}
 .about .spiral{position:absolute;width:260px;height:260px;left:max(-20px,calc(100% - var(--about-w) - 170px));bottom:-130px;z-index:3;animation:spin 90s linear infinite}
@@ -233,6 +247,10 @@ section{position:relative}
     radial-gradient(50vw 30vw at 85% 20%,var(--band-glow),transparent 70%),
     radial-gradient(40vw 30vw at 10% 90%,var(--band-glow),transparent 70%),var(--band);
   color:var(--band-ink);padding:170px var(--pad) 40px;overflow-x:clip;overflow-y:visible}
+:root:not([data-mode=dark]) .contact{--band:#F4A9C6;--band-ink:#1E1D1F;--band-ink-rgb:30,29,31;--band-glow:transparent}
+.portrait .eye-star{position:absolute;z-index:2;left:55%;top:29.5%;width:60%;height:auto;transform:translate(-50%,-55%) rotate(12deg);transform-origin:50% 55%;opacity:.8;mix-blend-mode:multiply;pointer-events:none;animation:starsway 1.6s steps(1,end) infinite}
+@keyframes starsway{0%{transform:translate(-50%,-55%) rotate(13deg) scale(1)}25%{transform:translate(-49%,-56%) rotate(3deg) scale(1.04)}50%{transform:translate(-50%,-54%) rotate(-12deg) scale(.98)}75%{transform:translate(-51%,-55%) rotate(-2deg) scale(1.03)}100%{transform:translate(-50%,-55%) rotate(13deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.portrait .eye-star{animation:none}}
 .contact .cross{position:absolute;top:0;left:-1vw;transform:translateY(-58%);font-size:clamp(100px,15.5vw,252px);z-index:5;color:var(--malva);mix-blend-mode:var(--cross-blend)}
 .contact .grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;position:relative;z-index:2}
 .contact .mail{overflow-wrap:anywhere;font-size:clamp(24px,3.6vw,54px);font-weight:300;line-height:1.1;display:inline-block;border-bottom:1px solid rgba(var(--band-ink-rgb),.5);padding-bottom:6px;transition:letter-spacing 1s var(--ease)}
@@ -240,7 +258,7 @@ section{position:relative}
 .contact .just.sm .l{white-space:nowrap}
 .contact .just.sm{max-width:460px;margin:0 0 40px}
 .contact .mono{color:var(--band-ink)}
-.contact .links{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.contact .links{display:flex;gap:16px clamp(34px,3.6vw,52px);flex-wrap:wrap;margin-top:34px}
 .contact .links a{padding:8px 0;border-bottom:1px solid transparent;transition:border-color .6s}
 .contact .links a:hover{border-color:var(--band-ink)}
 .contact .detail{width:var(--contact-w)}
@@ -468,17 +486,9 @@ figure.shot{margin:0}
 
 /* ——— laptop ——— */
 @media (max-width:1279px){
-  .hero{grid-template-columns:minmax(0,1fr) var(--hero-w) 130px;gap:32px}
-  .hero .h-left{gap:44px}
 }
 /* ——— tableta ——— */
 @media (max-width:899px){
-  .hero{grid-template-columns:var(--hero-w) minmax(0,1fr);padding-top:120px;gap:28px;min-height:auto;padding-bottom:180px}
-  .hero .hero-ph{grid-column:1;grid-row:1}
-  .hero .h-meta{grid-column:2;grid-row:1;padding-top:0}
-  .hero .h-left{grid-column:1/-1;grid-row:2;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:30px}
-  .hero h1.giant{bottom:auto;top:430px;left:-3vw}
-  .hero .n00{bottom:40px}
   /* escalera hacia abajo */
   .index .fold{display:none}
   .cards{grid-template-columns:minmax(0,1fr);row-gap:64px}
@@ -499,6 +509,7 @@ figure.shot{margin:0}
   .s-cover .left{padding-top:clamp(70px,13vw,120px)}
   .shelf{gap:28px;padding-top:20px}
   .library .fold{display:none}
+  .intro-in{grid-template-columns:minmax(0,1fr)}
   .board{columns:2}
   .dg-row.merch{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dp-head{grid-template-columns:auto minmax(0,1fr)}
@@ -514,12 +525,8 @@ figure.shot{margin:0}
   body{font-size:16px}
   .top{padding:12px var(--pad)}
   .pill{padding:6px 0}.pill img{height:26px}
-  .top nav{gap:0;align-items:center}.top nav a{font-size:16px;padding:8px 7px}.navblob{height:36px}
-  .mode{width:42px;height:30px;margin-left:4px}
-  .hero{grid-template-columns:1fr;padding-top:96px;padding-bottom:150px}
-  .hero .h-meta{grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .hero .h-left{grid-row:2;grid-template-columns:1fr;gap:34px}
-  .hero h1.giant{top:calc(96px + (100vw - 48px)*1.25 - 50px);font-size:25vw}
+  .top nav{gap:0;align-items:center;flex:1;justify-content:space-between;margin-left:clamp(14px,6vw,34px);max-width:310px}.top nav a{font-size:15.5px;padding:8px 6px;letter-spacing:.02em}.navblob{height:36px}
+  .mode{width:40px;height:28px;margin-left:6px}
   .just.big{font-size:30px}
   .idx-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}
   .idx-head .side{text-align:left}
@@ -543,6 +550,10 @@ figure.shot{margin:0}
   .book.sq{width:var(--book-sq)}
   .book .cv{height:auto}
   .board{columns:1}
+  .hero-title{font-size:23vw;white-space:nowrap}
+  .hero-meta{bottom:calc(18svh + 24px)}
+  .hero-r{display:none}
+  .intro-in{grid-template-columns:minmax(0,1fr);gap:26px}
   .sky{height:clamp(480px,calc(100svh - 70px),900px)}
   .dp-head{grid-template-columns:auto minmax(0,1fr);padding-bottom:24px}
   .dp-head .dp-intro{grid-column:1/-1}
@@ -575,20 +586,19 @@ figure.shot{margin:0}
 <!-- ============ HOME ============ -->
 <main id="v-home" class="view">
   <section class="hero" id="home">
-    <span class="blob m" style="width:46vw;height:40vw;left:38vw;top:-8vw"></span>
-    <span class="blob r" style="width:40vw;height:34vw;left:-12vw;top:30%"></span>
-    <span class="blob w" style="width:26vw;height:22vw;left:55vw;top:40%;animation-delay:-8s"></span>
-    <div class="h-left">
-      <p class="just big reveal"><span class="l">Diseño gráfico</span><span class="l">&amp; ilustración</span><span class="l">hecha a mano</span></p>
-      <p class="just sm reveal">Dibujo mundos suaves y un poco extraños para libros, marcas, pantallas y animación: piezas con grano, con paciencia y con algo que contar.</p>
+    <figure class="ph hero-ph" style="--r:auto" data-name="ilustración principal · home (pantalla completa)"></figure>
+    <span class="hero-scrim" aria-hidden="true"></span>
+    <h1 class="script hero-title" aria-label="Portafolio, Ana Pato"><span class="pen">Portafolio</span></h1>
+    <p class="mono hero-meta hero-l">Ana Pato<br>Ilustradora &amp; diseñadora gráfica</p>
+    <p class="mono hero-meta hero-r">Edición 2026</p>
+  </section>
+
+  <section class="intro">
+    <div class="intro-in">
+      <p class="just big reveal"><span class="l">Diseño gráfico</span><span class="l">e Ilustración</span></p>
+      <p class="just sm reveal">La ilustración y el diseño son mi manera de ver el mundo. Busco que cada pieza sea única, hecha con calma y con intención.</p>
     </div>
-    <figure class="ph hero-ph reveal" style="--r:4/5" data-name="ilustración principal · home"></figure>
-    <div class="h-meta mono reveal">
-      <p>Portafolio<br>edición 2026</p>
-    </div>
-    <h1 class="script giant write" aria-label="Ana Pato">Ana Pato</h1>
-    <svg class="star" style="left:calc(var(--pad) + 290px);top:180px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0Z"/></svg>
-    <p class="mono hero-role reveal">Ilustradora &amp;<br>diseñadora gráfica</p>
+    <svg class="star" style="right:calc(var(--pad) + 6vw);top:150px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0Z"/></svg>
   </section>
 
   <section class="ribbon" aria-hidden="true">
@@ -629,16 +639,16 @@ figure.shot{margin:0}
     <div class="fold"></div>
     <span class="blob m" style="width:30vw;height:26vw;left:-6vw;top:30%;opacity:.45"></span>
     <div class="left">
-      <figure class="ph portrait reveal" style="--r:3/4" data-name="retrato o ilustración · about"></figure>
+      <figure class="ph img portrait reveal" style="--r:3/4"><img src="assets/about/retrato-ana.webp" alt="Retrato de Ana Pato" loading="lazy" width="380" height="507"><svg class="eye-star" viewBox="-4 -2 108 110" aria-hidden="true"><defs><pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.2" height="3.2" fill="#F9C4DA"/><circle cx="1.6" cy="1.6" r="1.15" fill="#D9578E"/></pattern><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><path d="M50.0 0.0 L56.6 44.3 L80.0 31.0 L65.8 53.8 L102.0 61.0 L65.7 66.5 L79.0 88.0 L56.6 75.6 L50.0 106.0 L43.5 75.7 L21.0 89.0 L34.2 66.4 L-2.0 59.0 L34.2 53.6 L20.0 32.0 L43.2 44.4Z" fill="url(#dots)" filter="url(#rough)"/></svg></figure>
     </div>
     <div class="right">
       <h2 class="script hola write">Hola,</h2>
       <div class="bio reveal">
         <p class="tracked" style="margin:0 0 20px">Soy Ana Pato</p>
-        <p class="just sm">Ilustradora y diseñadora gráfica. Trabajo entre el papel y la pantalla: libros ilustrados, contenido para redes, merch y animación cuadro por cuadro. Me gustan los colores empolvados, la fauna rara y los proyectos que se cuentan despacio. Hago dibujos para recordar lo que casi se olvida.</p>
+        <p class="just sm">Ilustradora y diseñadora gráfica. Trabajo entre el papel y la pantalla: libros ilustrados, contenido para redes, merch y animación cuadro por cuadro. Me gusta dibujar flora y fauna rara, y disfruto los proyectos que se cuentan despacio. Hago dibujos para recordar lo que casi se olvida.</p>
       </div>
       <dl class="facts mono reveal">
-        <dt>Hago</dt><dd>Ilustración, contenido digital, motion</dd>
+        <dt>Hago</dt><dd>Ilustración, contenido digital, edición de video</dd>
         <dt>Uso</dt><dd>Photoshop, Krita, Illustrator, After Effects</dd>
       </dl>
     </div>
@@ -651,7 +661,7 @@ figure.shot{margin:0}
       <div class="reveal">
         <p class="just sm"><span class="l">¿Un libro, una marca, un video</span><span class="l">o una idea que todavía no tiene forma?</span><span class="l">Cuéntame.</span></p>
         <a class="mail" href="mailto:anapatlomeli03@gmail.com">anapatlomeli03@gmail.com</a>
-        <div class="links mono"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a><a href="#">CV en PDF</a></div>
+        <div class="links mono"><a href="https://www.instagram.com/_faunaa_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@fauna_of_venus" target="_blank" rel="noopener">TikTok</a><a href="#">Behance</a><a href="https://www.linkedin.com/in/ana-lomel%C3%AD-014357429/" target="_blank" rel="noopener">LinkedIn</a><a href="#">CV en PDF</a></div>
       </div>
       <figure class="ph detail small reveal" style="--r:1/1" data-name="detalle · contact"></figure>
     </div>
@@ -683,8 +693,8 @@ figure.shot{margin:0}
 {
 const SECS=[
  {id:'editorial',n:'01',t:'Ilustración editorial',w:'Editorial',tags:'Portadas · interiores · libros',intro:'Ilustraciones que acompañan palabras: portadas, interiores y libros pensados como objetos que se abren despacio, página por página.'},
- {id:'digital',n:'02',t:'Contenido digital',w:'Digital',tags:'Space Center Houston · ENMICE · merch',intro:'Del feed al cielo: piezas digitales y piezas impresas que llevan la esencia de ENMICE y su pasión por el espacio.'},
- {id:'animacion',n:'03',t:'Animación y video',w:'Animación',tags:'Animatic · Ilustral · Senderos de tu piel',intro:'Animatics, gifs y videoclips: dibujos que respiran cuadro por cuadro.'},
+ {id:'digital',n:'02',t:'Contenido digital',w:'Digital',tags:'ENMICE · merch',intro:'Del feed al cielo: piezas digitales y piezas impresas que llevan la esencia de ENMICE y su pasión por el espacio.'},
+ {id:'animacion',n:'03',t:'Animación y video',w:'Animación',tags:'Animatic · Ilustral · Animación 2D',intro:'Animatics, gifs y videoclips: dibujos que respiran cuadro por cuadro.'},
  {id:'personal',n:'04',t:'Ilustración personal',w:'Personal',tags:'Fauna · flora · sueño lúcido',intro:'Fauna, flora y sueños lúcidos: lo que dibujo cuando nadie me lo pide.'}
 ];
 const REELS=[
@@ -811,8 +821,9 @@ const tp=document.getElementById('tp');let off=0;
 function flow(){off=(off-.35)%1200;tp.setAttribute('startOffset',off);if(!reduce)requestAnimationFrame(flow)}flow();
 
 /* parallax suave del nombre */
-const giant=document.querySelector('.hero h1.giant');
-addEventListener('scroll',()=>{if(reduce)return;const y=scrollY;if(y<1200)giant.style.transform=`translateX(${-y*.18}px)`},{passive:true});
+const heroT=document.querySelector('.hero-title');
+function penGo(){if(reduce){heroT.querySelector('.pen').style.cssText='-webkit-mask:none;mask:none';return}heroT.classList.remove('go');void heroT.offsetWidth;heroT.classList.add('go')}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(penGo);
 
 /* sección */
 const vHome=document.getElementById('v-home'),vSec=document.getElementById('v-section');
@@ -870,6 +881,12 @@ function renderSection(s){
 }
 
 /* menú: mancha que se desliza a la sección actual */
+
+/* apilado About → Contact */
+(()=>{const ab=document.getElementById('about'),ct=document.getElementById('contact');if(!ab||!ct)return;
+ let raf=0;const upd=()=>{raf=0;const h=ab.offsetHeight,vh=innerHeight;ab.style.setProperty('--stick-top',Math.min(0,vh-h)+'px');
+  const t=ct.getBoundingClientRect().top;const p=Math.min(1,Math.max(0,1-t/vh));ab.style.setProperty('--cover',reduce?0:p.toFixed(3))};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);upd()})();
 const nav=document.querySelector('.top nav'),navLinks=[...nav.querySelectorAll('a')],blobN=nav.querySelector('.navblob');
 let cur=null;
 function moveBlob(a){if(!a){blobN.classList.remove('on');return}blobN.style.left=(a.offsetLeft-6)+'px';blobN.style.width=(a.offsetWidth+12)+'px';blobN.classList.add('on')}
