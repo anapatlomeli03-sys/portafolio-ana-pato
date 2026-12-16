@@ -461,6 +461,35 @@ figure.shot{margin:0}
   .hz-cap .piece{grid-column:1/-1;text-align:left}
   .hz-bar button span{display:none}
 }
+
+.hz-intro{height:auto!important;width:calc(100vw - 2 * var(--pad));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,90px);align-items:center;margin-right:clamp(40px,6vw,120px);opacity:1}
+.hi-a{display:grid;gap:18px;align-content:center}
+.hi-b{display:grid;gap:0;align-content:center}
+.pli{display:grid;grid-template-columns:clamp(56px,5vw,88px) minmax(0,1fr);gap:16px;align-items:start;text-align:left;padding:clamp(12px,1.6vh,20px) 0;border-bottom:1px solid rgba(var(--line),.25);transition:transform .6s var(--ease)}
+.pli:hover{transform:translateX(6px)}
+.pli .num{font-size:clamp(40px,4vw,64px);line-height:.9}
+.pli .pl-t{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(19px,1.7vw,26px);line-height:1.2;color:var(--hi)}
+.pli .pl-m{display:block;margin:6px 0 8px;font-size:12px}
+.pli .pl-d{display:block;font-family:var(--serif);font-size:clamp(14px,1.05vw,16px);line-height:1.45;opacity:.85;max-width:60ch}
+@media (min-width:600px) and (max-width:899px){.hz-intro{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}.hz-intro .hi-a .num{font-size:110px}.pli .num{font-size:38px}}
+@media (max-width:599px){
+  .hz-intro{width:calc(200vw - 2 * var(--pad));grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(2 * var(--pad));align-items:center}
+  .hz-intro .hi-a{gap:14px}
+  .hz-intro .hi-a .num{font-size:96px}
+  .hz-intro .tracked{font-size:26px}
+  .hz-intro .intro-t{font-size:17px;max-width:none}
+  .pli{grid-template-columns:42px minmax(0,1fr);gap:12px;padding:13px 0}
+  .pli:hover{transform:none}
+  .pli .num{font-size:32px}
+  .pli .pl-t{font-size:17px;line-height:1.2}
+  .pli .pl-m{font-size:11px;margin:5px 0 6px;letter-spacing:0}
+  .pli .pl-d{font-size:13.5px;line-height:1.42;max-width:none}
+}
+@media (max-width:599px) and (max-height:720px){.pli{padding:9px 0}.pli .pl-m{display:none}.pli .pl-d{font-size:12.5px;margin-top:4px}.hz-intro .hi-a .num{font-size:80px}}
+.hz-intro .hi-a .num{font-size:clamp(110px,14vw,240px);line-height:.8}
+.hz-intro .tracked{margin:0;font-size:clamp(26px,2.6vw,40px)}
+.hz-intro .intro-t{margin:0;font-family:var(--serif);font-size:clamp(18px,1.5vw,23px);line-height:1.5;max-width:30ch}
+.hz-intro .go-r{opacity:.7}
 /* lienzo infinito */
 .sky-wrap{padding:0 0 24px}
 .sky{position:relative;height:clamp(560px,calc(100svh - 40px),1100px);}
@@ -835,7 +864,7 @@ function initHZ(hz){
   const track=hz.querySelector('.hz-track'),its=[...hz.querySelectorAll('.hz-it')],cap=hz.querySelector('.hz-cap'),bars=[],hint=hz.querySelector('.hz-hint');
   let dist=0,cur=-1,raf=0;
   const K=k=>cap?cap.querySelector(`[data-k="${k}"]`):null;
-  function size(){track.style.paddingLeft=(innerWidth/2-its[0].offsetWidth/2)+'px';track.style.paddingRight=(innerWidth/2-its[its.length-1].offsetWidth/2)+'px';const f=its[0],l=its[its.length-1];dist=Math.max(0,(l.offsetLeft+l.offsetWidth/2)-(f.offsetLeft+f.offsetWidth/2));hz.style.height=(dist+innerHeight)+'px';upd()}
+  function size(){const intro=its[0].classList.contains('hz-intro');track.style.paddingLeft=(intro?parseFloat(getComputedStyle(hz).getPropertyValue('--pad'))||48:innerWidth/2-its[0].offsetWidth/2)+'px';track.style.paddingRight=(innerWidth/2-its[its.length-1].offsetWidth/2)+'px';const l=its[its.length-1];dist=Math.max(0,l.offsetLeft+l.offsetWidth/2-innerWidth/2);hz.style.height=(dist+innerHeight)+'px';upd()}
   function setCap(g){if(!cap)return;const p=DIGITAL[g];cap.classList.add('out');
     setTimeout(()=>{K('n').textContent=p.n;K('t').textContent=p.t;K('m').innerHTML=[p.y,...p.tg].map(t=>`<span>${t}</span>`).join('');K('d').textContent=p.d;cap.classList.remove('out')},cur<0?0:260)}
   function upd(){raf=0;if(!hz.isConnected){removeEventListener('scroll',q);removeEventListener('resize',rs);return}
@@ -843,15 +872,15 @@ function initHZ(hz){
     track.style.transform=`translate3d(${-pr*dist}px,0,0)`;
     const cx=innerWidth/2;let best=0,bd=1e9;
     its.forEach((el,i)=>{const r=el.getBoundingClientRect(),c=r.left+r.width/2,d=Math.abs(c-cx);if(d<bd){bd=d;best=i}
-      const sd=Math.max(-1,Math.min(1,(c-cx)/(innerWidth*.55))),t=Math.abs(sd),e=t<.06?0:(t-.06)/.94;el.style.transform=reduce?'':`translateZ(${-e*180}px) rotateY(${sd*(e?1:0)*38}deg) scale(${1-e*.08})`;el.style.opacity=1-e*.35;el.style.zIndex=String(100-Math.round(t*100))});
+      const sd=Math.max(-1,Math.min(1,(c-cx)/(innerWidth*.55))),t=Math.abs(sd),e=t<.06?0:(t-.06)/.94;if(el.classList.contains('hz-intro')){el.style.transform='';el.style.opacity=String(Math.max(.25,Math.min(1,r.right/(innerWidth*.6))));return}el.style.transform=reduce?'':`translateZ(${-e*70}px) rotateY(${sd*(e?1:0)*38}deg) scale(${1-e*.08})`;el.style.opacity=1-e*.35;el.style.zIndex=String(100-Math.round(t*100))});
     const g=+its[best].dataset.g;if(g!==cur){setCap(g);cur=g}
     if(cap)K('p').textContent=its[best].dataset.l;
     bars.forEach((b,i)=>{const gi=its.filter(e=>+e.dataset.g===i),a=its.indexOf(gi[0]),z=its.indexOf(gi[gi.length-1]);
       const f=best<a?0:best>z?1:(best-a+1)/(z-a+1);b.querySelector('b').style.width=(f*100)+'%';b.classList.toggle('on',i===g)});
-    hint.classList.toggle('gone',pr>.02)}
+    if(hint)hint.classList.toggle('gone',pr>.02)}
   const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};let rt;const rs=()=>{clearTimeout(rt);rt=setTimeout(size,150)};
-  hz._go=g=>{const el=its.find(e=>+e.dataset.g===g);if(!el)return;
-    const f=its[0];const pr=Math.min(1,Math.max(0,((el.offsetLeft+el.offsetWidth/2)-(f.offsetLeft+f.offsetWidth/2))/Math.max(1,dist)));
+  hz._go=g=>{const el=its.find(e=>+e.dataset.g===g&&!e.classList.contains('hz-intro'));if(!el)return;
+    const pr=Math.min(1,Math.max(0,(el.offsetLeft+el.offsetWidth/2-innerWidth/2)/Math.max(1,dist)));
     scrollTo({top:hz.getBoundingClientRect().top+scrollY+pr*(hz.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'})};
   bars.forEach(b=>b.addEventListener('click',()=>hz._go(+b.dataset.g)));
   /* trackpad: el gesto horizontal también avanza */
@@ -947,9 +976,8 @@ function renderSection(s){
     <section class="credits"><p class="just sm reveal"><span class="l">Tres rollos, miles de</span><span class="l">cuadros dibujados</span><span class="l">uno por uno.</span></p></section>`
    :s.id==='digital'?`<section class="hz" id="hz"><div class="hz-pin">
 
-      <div class="hz-stage"><div class="hz-track">${DIGITAL.map((p,gi)=>p.rows.flatMap(r=>r.items.map(it=>({it,r}))).map(({it,r},k)=>`<div class="hz-it${r.c==='stories'?' story':''}${k===0?' gstart':''}" style="aspect-ratio:${/story/.test(it[0])?'619/1100':/sch-post/.test(it[0])?'3/4':/postal/.test(it[0])?'4/5':'1/1'}" data-g="${gi}" data-l="${it[1]}">${shotHTML(it).replace(' reveal','')}</div>`).join('')).join('')}</div>
-        <span class="hz-hint mono" aria-hidden="true">Desliza →</span></div>
-
+      <div class="hz-stage"><div class="hz-track"><div class="hz-it hz-intro" data-g="0" data-l=""><div class="hi-a"><span class="num">${s.n}</span><p class="tracked">${s.t}</p><p class="intro-t">${s.intro}</p><span class="mono go-r" aria-hidden="true">Desliza →</span></div><div class="hi-b">${DIGITAL.map((p,i)=>`<button type="button" class="pli" data-go="${i}"><span class="num">${p.n}</span><span><span class="pl-t">${p.t} · ${p.y}</span><span class="mono pl-m">${p.m}</span><span class="pl-d">${p.d}</span></span></button>`).join('')}</div></div>${DIGITAL.map((p,gi)=>p.rows.flatMap(r=>r.items.map(it=>({it,r}))).map(({it,r},k)=>`<div class="hz-it${r.c==='stories'?' story':''}${k===0?' gstart':''}" style="aspect-ratio:${/story/.test(it[0])?'619/1100':/sch-post/.test(it[0])?'3/4':/postal/.test(it[0])?'4/5':'1/1'}" data-g="${gi}" data-l="${it[1]}">${shotHTML(it).replace(' reveal','')}</div>`).join('')).join('')}</div>
+        </div>
     </div></section>`
    :s.id==='personal'?`<section class="sketch">
     <span class="blob r" style="width:40vw;height:32vw;left:-8vw;top:20%"></span>
@@ -957,7 +985,7 @@ function renderSection(s){
     <div class="board">${PERSONAL.map((p,i)=>`<figure class="pin reveal"><img src="assets/personal/${p[0]}-md.webp" width="${p[2]}" height="${p[3]}" alt="${p[1]}, ilustración de Ana Pato" loading="lazy"></figure>`).join('')}</div></section>`
    :`<section class="soon"><p class="just sm reveal"><span class="l">La galería de esta</span><span class="l">sección está en camino.</span></p></section>`;
   const dig=s.id==='digital';
-  vSec.innerHTML=`<section class="s-cover${dig?' compact':''}">
+  vSec.innerHTML=`${dig?'<h1 class="sr-only">'+s.t+'</h1>':`<section class="s-cover">
     <span class="blob m" style="width:44vw;height:36vw;right:-6vw;top:-4vw"></span>
     <span class="blob w" style="width:28vw;height:24vw;left:-6vw;top:40%"></span>
     <div class="left">
@@ -970,7 +998,7 @@ function renderSection(s){
     :`<figure class="ph cover reveal" style="--r:3/2" data-name="Portada de sección · ${s.t}"></figure>
     <h1 class="script sword write" aria-label="${s.t}">${s.w}</h1>
     ${STAR.replace('POS','left:calc(var(--pad) + 40px);bottom:70px')}`}
-  </section>${lib}
+  </section>`}${lib}
   <nav class="s-nav" aria-label="secciones"><a href="#s-${prev.id}"><span class="mono">← ${prev.n}</span><span class="t">${prev.t}</span></a><a href="#s-${next.id}"><span class="mono">${next.n} →</span><span class="t">${next.t}</span></a></nav>`;
   /* video de YouTube: portada del sitio; al hacer clic se carga el reproductor y empieza */
   /* animaciones de las tiras: solo se reproducen las que están a la vista */
@@ -989,7 +1017,7 @@ function renderSection(s){
   });
   vSec.querySelectorAll('.player:not(.yt) .play').forEach(p=>p.addEventListener('click',()=>{const m=p.closest('.r-media'),on=!m.classList.contains('on');m.classList.toggle('on',on);p.textContent=on?'Pausa':'Play';p.setAttribute('aria-label',(on?'Pausar ':'Reproducir ')+p.closest('.reel').querySelector('.tracked').textContent)}));
   const hzEl=vSec.querySelector('#hz');if(hzEl)initHZ(hzEl);
-  vSec.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(hzEl&&hzEl._go)hzEl._go(+b.dataset.go.slice(3)-1)}));
+  vSec.querySelectorAll('.pli[data-go]').forEach(b=>b.addEventListener('click',()=>{if(hzEl&&hzEl._go)hzEl._go(+b.dataset.go)}));
   vSec.querySelectorAll('.shot.flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('shown')));
   vSec.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>openBook(+b.dataset.b)));
   tagPh(vSec);watch(vSec);
