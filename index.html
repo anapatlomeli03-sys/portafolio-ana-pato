@@ -387,6 +387,80 @@ figure.shot{margin:0}
 
 .fade-tx{position:fixed;inset:0;z-index:85;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .52s cubic-bezier(.4,0,.2,1)}
 .fade-tx.on{opacity:1;pointer-events:auto;transition-duration:.38s}
+
+/* ——— Contenido digital por proyectos (reemplaza el lienzo) ——— */
+.dpl{padding:0 0 40px}
+.dproj{display:grid;grid-template-columns:minmax(240px,.34fr) minmax(0,1fr);gap:clamp(30px,4.5vw,80px);padding:clamp(60px,7vw,110px) var(--pad);border-top:1px solid rgba(var(--line),.22);position:relative;scroll-margin-top:70px}
+.dproj:nth-child(even){background:linear-gradient(180deg,rgba(var(--glow2),.22),rgba(var(--glow2),.06))}
+.dproj-side .stick{position:sticky;top:120px;display:grid;gap:18px;align-content:start}
+.dproj-side .num{font-size:clamp(64px,7vw,110px);line-height:.8}
+.dproj-side h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.3vw,34px);line-height:1.12;color:var(--hi)}
+.dproj-side .meta{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dproj-side .meta span{border:1px solid rgba(var(--line),.45);border-radius:999px;padding:5px 12px;font-size:12px}
+.dproj-side .desc{margin:0;max-width:34ch;text-align:left!important;text-align-last:left!important;word-spacing:normal}
+.dproj-side .count{margin:0;opacity:.7}
+.dproj-body{display:grid;gap:clamp(14px,1.6vw,22px);align-content:start}
+.dproj-body .dg-row{margin:0}
+.dproj-body .dg-row.stories{grid-template-columns:repeat(3,minmax(0,280px));justify-content:start;padding:0 0 clamp(16px,2vw,30px)}
+.dproj-body .dg-row.launch{max-width:none;margin:0}
+.dproj-body .dg-row.merch{max-width:760px}
+.dproj-body .dg-row.merch.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+@media (max-width:899px){.dproj-body .dg-row.merch.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dproj-body .lab{margin:6px 0 -4px;opacity:.75}
+.dp-index{display:grid;gap:22px;position:relative;z-index:3;padding-bottom:6px}
+.dp-index button{display:grid;grid-template-columns:clamp(64px,6vw,96px) minmax(0,1fr) auto;gap:18px;align-items:center;text-align:left;padding:14px 0;border-bottom:1px solid rgba(var(--line),.25);transition:transform .6s var(--ease),color .6s}
+.dp-index button:hover{transform:translateX(6px)}
+.dp-index .num{font-size:clamp(44px,4.5vw,72px)}
+.dp-index .arr{font-size:20px;opacity:.6}
+.dp-index .dp-desc{display:block;margin-top:10px;font-family:var(--serif);font-size:15px;line-height:1.45;opacity:.85;max-width:52ch}
+@media (max-width:899px){
+  .dproj{grid-template-columns:1fr;gap:28px}
+  .dproj-side .stick{position:static}
+  .dproj-body .dg-row.stories{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
+@media (max-width:599px){
+  .dproj-body .dg-row.stories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .dproj-body .dg-row.stories .shot{border-radius:12px}
+  .dproj-body .dg-row.launch{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dproj-body .dg-row.launch>:last-child{grid-column:1/-1;max-width:70%;justify-self:center}
+}
+
+/* ——— Contenido digital: carrusel horizontal con scroll ——— */
+.hz{position:relative}
+.hz-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:88px 0 28px}
+.hz-stage{position:relative;display:flex;align-items:center;min-height:0;perspective:1400px;perspective-origin:50% 50%}
+.hz-track{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);will-change:transform;padding:0 50vw;transform-style:preserve-3d}
+.hz-it{flex:none;height:var(--ih);position:relative;transform-origin:50% 50%;transition:filter .5s;backface-visibility:hidden}
+.hz-it .shot{height:100%;width:100%;background:none;overflow:visible}
+.hz-it .shot img{height:100%;width:100%;object-fit:cover;display:block;box-shadow:0 2px 3px rgba(var(--shade),.3),0 26px 34px -18px rgba(var(--shade),.8)}
+.hz-it .shot.flip .cover{width:100%}
+.hz-it.story .shot img{border-radius:18px}
+.hz-it.gstart{margin-left:clamp(90px,12vw,220px)}
+.hz-it.gstart:first-child{margin-left:0}
+.hz{--ih:clamp(300px,calc(100svh - 120px),1000px)}
+.hz-cap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,420px) auto;gap:10px clamp(20px,3vw,50px);align-items:end;padding:0 var(--pad);min-height:120px}
+.hz-cap .num{font-size:clamp(56px,6vw,96px);line-height:.8}
+.hz-cap h2{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.2vw,32px);line-height:1.1;color:var(--hi)}
+.hz-cap .meta{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.hz-cap .meta span{border:1px solid rgba(var(--line),.45);border-radius:999px;padding:4px 11px;font-size:12px}
+.hz-cap .desc{margin:0;text-align:left;font-family:var(--serif);font-size:16px;line-height:1.5}
+.hz-cap .piece{margin:0;text-align:right;white-space:nowrap}
+.hz-cap .swap{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.hz-cap.out .swap{opacity:0;transform:translateY(8px)}
+.hz-bar{position:absolute;left:var(--pad);right:var(--pad);top:82px;display:flex;gap:8px;align-items:center}
+.hz-bar button{flex:1;display:grid;padding:8px 0;text-align:left;font-size:11px;opacity:.55;transition:opacity .4s}
+.hz-bar button.on{opacity:1}
+.hz-bar i{display:block;height:2px;background:rgba(var(--line),.3);position:relative;overflow:hidden}
+.hz-bar i b{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0}
+.hz-hint{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);font-size:12px;opacity:.6;pointer-events:none;transition:opacity .6s}
+.hz-hint.gone{opacity:0}
+@media (max-width:899px){
+  .hz{--ih:clamp(240px,min(calc(100svh - 200px),94vw),760px)}
+  .hz-cap{grid-template-columns:auto minmax(0,1fr);min-height:200px}
+  .hz-cap .desc{grid-column:1/-1}
+  .hz-cap .piece{grid-column:1/-1;text-align:left}
+  .hz-bar button span{display:none}
+}
 /* lienzo infinito */
 .sky-wrap{padding:0 0 24px}
 .sky{position:relative;height:clamp(560px,calc(100svh - 40px),1100px);}
@@ -426,7 +500,7 @@ figure.shot{margin:0}
 .reader[hidden]{display:none}
 .r-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--pad)}
 .r-top button{padding:10px 0;border-bottom:1px solid var(--ink)}
-.spread{position:relative;width:min(calc(var(--page-w) * 2),calc((100svh - 170px) * 1.5));aspect-ratio:3/2;perspective:2400px}
+.spread{position:relative;width:min(calc(100vw - 2 * var(--pad) - 60px),1700px,calc((100svh - 150px) * 1.5));aspect-ratio:3/2;perspective:2400px}
 .pg{box-shadow:0 40px 60px -40px rgba(var(--shade),.55)}
 .pg,.leaf .face{position:absolute;top:0;height:100%;width:50%;background:var(--paper);overflow:hidden}
 .pg.L{left:0}.pg.R{right:0}
@@ -472,7 +546,7 @@ figure.shot{margin:0}
 .reader.closed .pg.L,.reader.opening .pg.L,.reader.closed .gutter,.reader.opening .gutter{visibility:hidden}
 .reader.closed .pg.R{box-shadow:0 40px 60px -36px rgba(var(--shade),.6),-3px 0 0 rgba(var(--shade),.35)}
 /* libro cuadrado */
-.reader.sq .spread{aspect-ratio:2/1;width:min(calc(var(--page-w) * 2),calc((100svh - 170px) * 2))}
+.reader.sq .spread{aspect-ratio:2/1;width:min(calc(100vw - 2 * var(--pad) - 60px),1700px,calc((100svh - 150px) * 2))}
 .reader.single.sq .spread{aspect-ratio:1/1;width:min(calc(100vw - 48px),calc(100svh - 170px))}
 .leaf.one{left:0;width:100%;transform-origin:left center}
 .leaf.fwd1.go{transform:rotateY(-180deg)}
@@ -732,29 +806,61 @@ const roman=['I','II','III','IV','V','VI'];
 /* Libro I con páginas reales: la secuencia hace que las parejas del libro (01-02, 03-04 … 37-38) caigan en la misma doble página */
 /* el libro abre cerrado (portada sola); luego cada doble página es (seq[2k-1], seq[2k]) */
 const TALLER=['cover',...Array.from({length:38},(_,i)=>'assets/taller/p'+String(i+1).padStart(2,'0')+'.webp')];
-const PATITO=['cover','assets/patito/f1.webp','assets/patito/f2.webp','assets/patito/f3.webp','assets/patito/f4.webp',...Array.from({length:14},(_,i)=>'assets/patito/p'+String(i+1).padStart(2,'0')+'.webp'),'assets/patito/z1.webp','assets/patito/z2.webp'];
+const PATITO=['cover','assets/patito/f1.webp?v=2','assets/patito/f2.webp?v=2','assets/patito/f3.webp?v=2','assets/patito/f4.webp?v=2',...Array.from({length:14},(_,i)=>'assets/patito/p'+String(i+1).padStart(2,'0')+'.webp?v=2'),'assets/patito/z1.webp?v=2','assets/patito/z2.webp?v=2'];
 const PH=n=>['cover',...Array.from({length:n},(_,i)=>'ph:'+(i+1))];
 /* Ilustración personal: [archivo, título, ancho, alto] de la versión mediana */
 const PERSONAL=[["flora","Flora",720,900],["jardin","El jardín de tu mamá",900,900],["clown","Clown",900,900],["sueno-lucido","Sueño lúcido",900,900],["cienpies","Ciempiés",900,900],["fauna-2024","Fauna 2024",900,900],["peluches","Peluches",900,900],["disociana","Disociana",900,900],["sol","Sol",900,900],["fauna-bocetos","Fauna, bocetos",900,900],["animal-crossing","Animal Crossing",900,900],["dibujo-4","Sin título",900,506]];
 /* Contenido digital: proyectos */
 const DG=s=>'assets/digital/'+s;
 const DIGITAL=[
- {n:'01',t:'Space Center Houston × Explora Space · 2026',m:'Campaña para curso virtual · historias y posts',
+ {n:'01',t:'Space Center Houston × Explora Space',y:'2026',tg:['Campaña digital','Redes sociales'],m:'Campaña para curso virtual · historias y posts',
   d:'Piezas para redes del curso virtual oficial "Nivel 1: Control Terrestre", dirigido a estudiantes de secundaria y preparatoria: una serie de historias verticales y un carrusel de posts.',
-  rows:[{c:'stories',items:[['sch-story-01','Historia 1'],['sch-story-02','Historia 2'],['sch-story-03','Historia 3']]},
-        {c:'posts',items:[['sch-post-01','Post 1'],['sch-post-02','Post 2'],['sch-post-03','Post 3']]}]},
- {n:'02',t:'ENMICE · Lanzamientos 2025',m:'Posts, postal y camiseta oficial',
+  rows:[{c:'stories',l:'Historias',items:[['sch-story-01','Historia 1'],['sch-story-02','Historia 2'],['sch-story-03','Historia 3']]},
+        {c:'posts',l:'Posts',items:[['sch-post-01','Post 1'],['sch-post-02','Post 2'],['sch-post-03','Post 3']]}]},
+ {n:'02',t:'Lanzamientos ENMICE',y:'2025',tg:['Redes sociales','Impreso','Merch'],m:'Posts, postal y camiseta oficial',
   d:'Contenido para el inicio de lanzamientos de ENMICE en la Laguna de Sayula: posts con portada de "contenido aeroespacial" que se revela al pasar, la postal del evento y la camiseta del equipo.',
-  rows:[{c:'launch',items:[['enmice-1-post','Lanzamiento, post 1','enmice-1-portada'],['enmice-2-post','Lanzamiento, post 2','enmice-2-portada'],['enmice-postal','Postal del lanzamiento']]},
-        {c:'merch',items:[['enmice-camisa-frente','Camiseta ENMICE 25, frente'],['enmice-camisa-espalda','Camiseta ENMICE 25, espalda']]}]},
- {n:'03',t:'Explora Space · Merch 2025',m:'Camisetas en negro y blanco',
+  rows:[{c:'launch',l:'Posts y postal',items:[['enmice-1-post','Lanzamiento, post 1','enmice-1-portada'],['enmice-2-post','Lanzamiento, post 2','enmice-2-portada'],['enmice-postal','Postal del lanzamiento']]},
+        {c:'merch',l:'Camiseta oficial',items:[['enmice-camisa-frente','Camiseta ENMICE 25, frente'],['enmice-camisa-espalda','Camiseta ENMICE 25, espalda']]}]},
+ {n:'03',t:'Merch Explora Space',y:'2025',tg:['Merch'],m:'Camisetas en negro y blanco',
   d:'Diseño de camisetas para Explora Space: logotipo al frente y gráfico orbital en la espalda, en dos colores.',
-  rows:[{c:'merch',items:[['explora-negra-frente','Camiseta negra, frente'],['explora-negra-espalda','Camiseta negra, espalda'],['explora-blanca-frente','Camiseta blanca, frente'],['explora-blanca-espalda','Camiseta blanca, espalda']]}]}
+  rows:[{c:'merch four',l:'Camisetas',items:[['explora-negra-frente','Camiseta negra, frente'],['explora-negra-espalda','Camiseta negra, espalda'],['explora-blanca-frente','Camiseta blanca, frente'],['explora-blanca-espalda','Camiseta blanca, espalda']]}]}
 ];
 function shotHTML(it){const [s,t,cover]=it;
   const main=`<img src="${DG(s)}-md.webp" alt="${t}" loading="lazy">`;
   if(cover)return `<button class="shot flip reveal" type="button" aria-label="${t}: revelar el lanzamiento">${main}<img class="cover" src="${DG(cover)}-md.webp" alt="" loading="lazy"></button>`;
   return `<figure class="shot reveal">${main}</figure>`}
+
+/* ——— carrusel horizontal (Contenido digital): el scroll vertical mueve las piezas de lado ——— */
+function initHZ(hz){
+  const track=hz.querySelector('.hz-track'),its=[...hz.querySelectorAll('.hz-it')],cap=hz.querySelector('.hz-cap'),bars=[],hint=hz.querySelector('.hz-hint');
+  let dist=0,cur=-1,raf=0;
+  const K=k=>cap?cap.querySelector(`[data-k="${k}"]`):null;
+  function size(){track.style.paddingLeft=(innerWidth/2-its[0].offsetWidth/2)+'px';track.style.paddingRight=(innerWidth/2-its[its.length-1].offsetWidth/2)+'px';const f=its[0],l=its[its.length-1];dist=Math.max(0,(l.offsetLeft+l.offsetWidth/2)-(f.offsetLeft+f.offsetWidth/2));hz.style.height=(dist+innerHeight)+'px';upd()}
+  function setCap(g){if(!cap)return;const p=DIGITAL[g];cap.classList.add('out');
+    setTimeout(()=>{K('n').textContent=p.n;K('t').textContent=p.t;K('m').innerHTML=[p.y,...p.tg].map(t=>`<span>${t}</span>`).join('');K('d').textContent=p.d;cap.classList.remove('out')},cur<0?0:260)}
+  function upd(){raf=0;if(!hz.isConnected){removeEventListener('scroll',q);removeEventListener('resize',rs);return}
+    const top=hz.getBoundingClientRect().top,pr=Math.min(1,Math.max(0,-top/Math.max(1,hz.offsetHeight-innerHeight)));
+    track.style.transform=`translate3d(${-pr*dist}px,0,0)`;
+    const cx=innerWidth/2;let best=0,bd=1e9;
+    its.forEach((el,i)=>{const r=el.getBoundingClientRect(),c=r.left+r.width/2,d=Math.abs(c-cx);if(d<bd){bd=d;best=i}
+      const sd=Math.max(-1,Math.min(1,(c-cx)/(innerWidth*.55))),t=Math.abs(sd),e=t<.06?0:(t-.06)/.94;el.style.transform=reduce?'':`translateZ(${-e*180}px) rotateY(${sd*(e?1:0)*38}deg) scale(${1-e*.08})`;el.style.opacity=1-e*.35;el.style.zIndex=String(100-Math.round(t*100))});
+    const g=+its[best].dataset.g;if(g!==cur){setCap(g);cur=g}
+    if(cap)K('p').textContent=its[best].dataset.l;
+    bars.forEach((b,i)=>{const gi=its.filter(e=>+e.dataset.g===i),a=its.indexOf(gi[0]),z=its.indexOf(gi[gi.length-1]);
+      const f=best<a?0:best>z?1:(best-a+1)/(z-a+1);b.querySelector('b').style.width=(f*100)+'%';b.classList.toggle('on',i===g)});
+    hint.classList.toggle('gone',pr>.02)}
+  const q=()=>{if(!raf)raf=requestAnimationFrame(upd)};let rt;const rs=()=>{clearTimeout(rt);rt=setTimeout(size,150)};
+  hz._go=g=>{const el=its.find(e=>+e.dataset.g===g);if(!el)return;
+    const f=its[0];const pr=Math.min(1,Math.max(0,((el.offsetLeft+el.offsetWidth/2)-(f.offsetLeft+f.offsetWidth/2))/Math.max(1,dist)));
+    scrollTo({top:hz.getBoundingClientRect().top+scrollY+pr*(hz.offsetHeight-innerHeight),behavior:reduce?'auto':'smooth'})};
+  bars.forEach(b=>b.addEventListener('click',()=>hz._go(+b.dataset.g)));
+  /* trackpad: el gesto horizontal también avanza */
+  hz.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',rs);
+  its.forEach(el=>{const im=el.querySelector('img');if(im&&!im.complete)im.addEventListener('load',rs,{once:true})});
+  hz.querySelectorAll('img').forEach(im=>im.loading='eager');
+  size();
+}
 /* ——— lienzo infinito arrastrable (Contenido digital) ——— */
 const SKY=[['sch-story-01',9/16],['enmice-1-post',1],['explora-negra-frente',1],['sch-post-01',3/4],['enmice-camisa-frente',1],['sch-story-02',9/16],
  ['explora-blanca-espalda',1],['enmice-postal',.8],['sch-post-02',3/4],['enmice-2-portada',1],['explora-negra-espalda',1],['sch-story-03',9/16],
@@ -839,9 +945,12 @@ function renderSection(s){
     <div class="shelf">${BOOKS.map((b,k)=>`<button class="book reveal${b.sq?' sq':''}" style="transition-delay:${k*.15}s" data-b="${k}"><div class="cv">${b.cover?`<figure class="ph img" style="--r:${b.sq?'1/1':'2/3'}"><img src="${b.cover}" alt="Portada de ${b.t}" loading="lazy"></figure>`:`<figure class="ph" style="--r:${b.sq?'1/1':'2/3'}" data-name="Portada · ${b.t}"></figure>`}</div><h3>${b.t}</h3><span class="mono">Libro ${roman[k]} · ${b.real} páginas${b.sq?' · formato cuadrado':''}</span></button>`).join('')}</div></section>`
    :s.id==='animacion'?`<section class="sala">${REELS.map(reelHTML).join('')}</section>
     <section class="credits"><p class="just sm reveal"><span class="l">Tres rollos, miles de</span><span class="l">cuadros dibujados</span><span class="l">uno por uno.</span></p></section>`
-   :s.id==='digital'?`<section class="sky-wrap">
-      <div class="sky" id="sky" role="region" aria-label="Galería de contenido digital: arrastra en cualquier dirección para explorar"></div>
-    </section>`
+   :s.id==='digital'?`<section class="hz" id="hz"><div class="hz-pin">
+
+      <div class="hz-stage"><div class="hz-track">${DIGITAL.map((p,gi)=>p.rows.flatMap(r=>r.items.map(it=>({it,r}))).map(({it,r},k)=>`<div class="hz-it${r.c==='stories'?' story':''}${k===0?' gstart':''}" style="aspect-ratio:${/story/.test(it[0])?'619/1100':/sch-post/.test(it[0])?'3/4':/postal/.test(it[0])?'4/5':'1/1'}" data-g="${gi}" data-l="${it[1]}">${shotHTML(it).replace(' reveal','')}</div>`).join('')).join('')}</div>
+        <span class="hz-hint mono" aria-hidden="true">Desliza →</span></div>
+
+    </div></section>`
    :s.id==='personal'?`<section class="sketch">
     <span class="blob r" style="width:40vw;height:32vw;left:-8vw;top:20%"></span>
     <div class="lib-head"><p class="script write" aria-hidden="true">Cuaderno</p><div class="reveal"><p class="tracked" style="margin:0 0 8px">Doce ilustraciones</p><p class="mono" style="margin:0">Fauna, flora y sueños lúcidos</p></div></div>
@@ -857,7 +966,7 @@ function renderSection(s){
       <p class="just sm intro reveal">${s.intro}</p>
       <p class="mono reveal" style="margin:0">Proyectos — ${s.tags}</p>
     </div>
-    ${dig?`<h1 class="sr-only">${s.t}</h1><div class="sky-legend">${DIGITAL.map(p=>`<div class="reveal"><span class="num">${p.n}</span><div><p class="tracked" style="margin:0 0 6px">${p.t}</p><p class="mono" style="margin:0">${p.m}</p></div></div>`).join('')}</div>`
+    ${dig?`<h1 class="sr-only">${s.t}</h1><div class="dp-index">${DIGITAL.map(p=>`<button type="button" class="reveal" data-go="dp-${p.n}"><span class="num">${p.n}</span><span><span class="tracked" style="display:block;margin:0 0 6px">${p.t} · ${p.y}</span><span class="mono">${p.m}</span><span class="dp-desc">${p.d}</span></span><span class="arr" aria-hidden="true">↓</span></button>`).join('')}</div>`
     :`<figure class="ph cover reveal" style="--r:3/2" data-name="Portada de sección · ${s.t}"></figure>
     <h1 class="script sword write" aria-label="${s.t}">${s.w}</h1>
     ${STAR.replace('POS','left:calc(var(--pad) + 40px);bottom:70px')}`}
@@ -879,7 +988,9 @@ function renderSection(s){
       try{const pr=rq.call(pl);if(pr&&pr.then)pr.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}});
   });
   vSec.querySelectorAll('.player:not(.yt) .play').forEach(p=>p.addEventListener('click',()=>{const m=p.closest('.r-media'),on=!m.classList.contains('on');m.classList.toggle('on',on);p.textContent=on?'Pausa':'Play';p.setAttribute('aria-label',(on?'Pausar ':'Reproducir ')+p.closest('.reel').querySelector('.tracked').textContent)}));
-  const skyEl=vSec.querySelector('#sky');if(skyEl)initSky(skyEl);
+  const hzEl=vSec.querySelector('#hz');if(hzEl)initHZ(hzEl);
+  vSec.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(hzEl&&hzEl._go)hzEl._go(+b.dataset.go.slice(3)-1)}));
+  vSec.querySelectorAll('.shot.flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('shown')));
   vSec.querySelectorAll('.book').forEach(b=>b.addEventListener('click',()=>openBook(+b.dataset.b)));
   tagPh(vSec);watch(vSec);
 }
