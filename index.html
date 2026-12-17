@@ -279,10 +279,11 @@ section{position:relative}
 .s-cover{min-height:max(100svh,760px);padding:150px var(--pad) 80px;display:grid;grid-template-columns:minmax(0,1fr) var(--cover-w);gap:56px;align-items:start;overflow:hidden}
 .s-cover .left{position:relative;z-index:3;display:grid;gap:30px;align-content:start}
 .s-cover .bignum{font-size:clamp(130px,16vw,260px);margin:-10px 0 0 -6px}
-.s-cover .intro{max-width:340px;text-align:left;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-spacing:normal}
+.s-cover .intro{padding:0;max-width:340px;text-align:left;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-spacing:normal}
 .s-cover .cover{width:var(--cover-w);margin-top:40px;z-index:2}
 .s-cover .sword{position:absolute;z-index:4;right:var(--pad);padding-right:.12em;bottom:4%;font-size:clamp(96px,12.5vw,210px);mix-blend-mode:var(--blend);pointer-events:none}
-.library{padding:120px var(--pad) 140px;overflow:hidden}
+.library{padding:40px var(--pad) 140px;overflow:hidden}
+.lib-hint{position:relative;z-index:2;margin:0 0 36px}
 .lib-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:60px;position:relative;z-index:2;flex-wrap:wrap}
 .lib-head .script{font-size:clamp(76px,8vw,130px)}
 .shelf{display:flex;justify-content:center;align-items:flex-start;gap:clamp(28px,5vw,80px);position:relative;z-index:2}
@@ -498,6 +499,23 @@ figure.shot{margin:0}
 .hz-intro .tracked{margin:0;font-size:clamp(26px,2.6vw,40px)}
 .hz-intro .intro-t{margin:0;font-family:var(--serif);font-size:clamp(18px,1.5vw,23px);line-height:1.5;max-width:30ch}
 .hz-intro .go-r{opacity:.7}
+
+/* ——— maquetación ordenada de los proyectos de animación ——— */
+.reel,.reel.c{grid-template-columns:minmax(250px,.3fr) minmax(0,1fr);align-items:start;gap:clamp(32px,4vw,72px)}
+.reel.b{grid-template-columns:minmax(0,1fr) minmax(250px,.3fr);align-items:start;gap:clamp(32px,4vw,72px)}
+.reel .r-text,.reel.c .r-text{grid-column:1;grid-row:1;justify-self:stretch;max-width:none;padding:22px 0 0;border-top:1px solid rgba(var(--line),.35);gap:16px}
+.reel.b .r-text{grid-column:2}
+.reel .r-media,.reel.c .r-media{grid-column:2;grid-row:1;width:100%}
+.reel.b .r-media{grid-column:1}
+.reel .r-text .rn{line-height:.85}
+.reel.c .rw{top:50px;font-size:clamp(88px,10.5vw,176px)}
+.reel .r-text .just{text-align:left!important;text-align-last:left!important;word-spacing:normal;hyphens:manual;margin:0}
+.reel .r-text .facts{margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(var(--line),.2)}
+@media (max-width:899px){
+  .reel,.reel.b,.reel.c{grid-template-columns:minmax(0,1fr)}
+  .reel .r-media,.reel.b .r-media,.reel.c .r-media{grid-column:1;grid-row:1}
+  .reel .r-text,.reel.b .r-text,.reel.c .r-text{grid-column:1;grid-row:2;position:static}
+}
 /* lienzo infinito */
 .sky-wrap{padding:0 0 24px}
 .sky{position:relative;height:clamp(560px,calc(100svh - 40px),1100px);}
@@ -681,6 +699,29 @@ figure.shot{margin:0}
   #r-title{display:none}
   .reader{padding-inline:var(--pad)}
 }
+/* Ilustración personal: portada compacta sin recuadro, para que las ilustraciones entren en la primera pantalla */
+@media (min-width:900px){
+  .s-cover.ed{min-height:0;padding:130px var(--pad) 30px;grid-template-columns:minmax(0,1fr) minmax(0,600px);align-items:center}
+  .s-cover.ed .cover{width:100%;margin-top:0}
+  .s-cover.ed .sword{bottom:2%;font-size:clamp(80px,9vw,150px)}
+  .s-cover.ed .star{left:auto!important;right:calc(var(--pad) + 640px);bottom:auto!important;top:140px}
+  .shelf{gap:clamp(20px,2.6vw,48px)}
+  .shelf{--book-w:min(320px,calc((100vw - 2*var(--pad) - 3*clamp(20px,2.6vw,48px)) / 4.3))}
+}
+.s-cover.bare{min-height:0;grid-template-columns:minmax(0,1fr);padding:110px var(--pad) 20px;gap:0}
+.s-cover.bare .left{padding-top:0;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,3vw,48px);row-gap:12px;align-content:end;align-items:end}
+.s-cover.bare .bignum{grid-row:1/span 2;font-size:clamp(90px,10vw,160px);margin:0}
+.s-cover.bare .intro{margin:0}
+.s-cover.bare .sword{bottom:0}
+.s-cover.bare .star{left:auto!important;right:42%;bottom:auto!important;top:130px}
+.s-cover.bare + .sketch{padding-top:20px}
+.s-cover.bare + .sketch .lib-head{margin-bottom:30px}
+@media (max-width:899px){
+  .s-cover.bare{padding-top:100px}
+  .s-cover.bare .left{padding-top:0}
+  .s-cover.bare .sword{position:relative;top:auto;left:auto;right:auto;bottom:auto;justify-self:end;margin-top:4px;font-size:clamp(72px,18vw,140px)}
+}
+@media (max-width:599px){.s-cover.bare .bignum{font-size:80px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}.write{clip-path:none}
@@ -791,13 +832,13 @@ figure.shot{margin:0}
 const SECS=[
  {id:'editorial',n:'01',t:'Ilustración editorial',w:'Editorial',tags:'Portadas · interiores · libros',intro:'Ilustraciones que acompañan palabras: portadas, interiores y libros pensados como objetos que se abren despacio, página por página.'},
  {id:'digital',n:'02',t:'Contenido digital',w:'Digital',tags:'ENMICE · merch',intro:'Del feed al cielo: piezas digitales y piezas impresas que llevan la esencia de ENMICE y su pasión por el espacio.'},
- {id:'animacion',n:'03',t:'Animación y video',w:'Animación',tags:'Animatic · Ilustral · Animación 2D',intro:'Animatics, gifs y videoclips: dibujos que respiran cuadro por cuadro.'},
+ {id:'animacion',n:'03',t:'Animación y video',w:'Animación',tags:'Animatic · Ilustral · Animación 2D',intro:'Proyectos de video que unen la animación 2D cuadro por cuadro con la edición. Acompaño cada pieza de principio a fin, desde el storyboard y el animatic hasta el montaje final, cuidando el ritmo, la narrativa visual y la sincronía con la música.'},
  {id:'personal',n:'04',t:'Ilustración personal',w:'Personal',tags:'Fauna · flora · sueño lúcido',intro:'Fauna, flora y sueños lúcidos: lo que dibujo cuando nadie me lo pide.'}
 ];
 const REELS=[
- {k:'animatic',yt:'CTJj-HPd6pQ',poster:'assets/anim/animatic-poster.webp',w:'Animatic',t:'Animatic',d:'Storyboard animado de un cortometraje: encuadres, ritmo y tiempos que se prueban antes de animar cada escena.',meta:[['Tipo','Animatic · narrativa'],['Formato','16:9 · 30 fps'],['Cuadros','9 animaciones']],dur:'--:--',frames:9,clips:9,lay:'a'},
- {k:'ilustral',yt:'YLLb2uUauT0',poster:'assets/anim/ilustral-poster.webp',w:'Ilustral',t:'Ilustral',d:'Animación 2D de personajes con color plano y contornos suaves: una historia breve contada en menos de un minuto.',meta:[['Tipo','Animación 2D'],['Formato','16:9 · 1920×1080 · 30 fps'],['Duración','51 segundos']],dur:'00:51',frames:4,clips:4,lay:'b'},
- {k:'senderos',yt:'o0FUhL7yl6Y',poster:'assets/anim/senderos-poster.webp',w:'Senderos',t:'Senderos de tu piel',d:'Videoclip para Fauna of Venus: retratos que respiran bajo una luz de atardecer, paisaje y transiciones lentas.',meta:[['Tipo','Videoclip musical'],['Para','Fauna of Venus'],['Formato','16:9 · 30 fps']],dur:'--:--',frames:5,clips:5,lay:'c'}
+ {k:'animatic',yt:'CTJj-HPd6pQ',poster:'assets/anim/animatic-poster.webp',w:'Animatic',t:'Animatic',d:'Storyboard animado de un cortometraje: encuadres, ritmo y tiempos que se prueban antes de animar cada escena.',meta:[['Tipo','Animatic · narrativa'],['Formato','16:9 · 30 fps']],dur:'--:--',frames:9,clips:9,lay:'a'},
+ {k:'ilustral',yt:'YLLb2uUauT0',poster:'assets/anim/ilustral-poster.webp',w:'Ilustral',t:'Ilustral',d:'Animación 2D de personajes con color plano y contornos suaves: una historia breve contada en menos de un minuto.',meta:[['Tipo','Animación 2D'],['Formato','16:9 · 1920×1080 · 30 fps']],dur:'00:51',frames:4,clips:4,lay:'b'},
+ {k:'senderos',yt:'o0FUhL7yl6Y',poster:'assets/anim/senderos-poster.webp',w:'Senderos',t:'Senderos de tu piel',d:'Videoclip musical en animación 2D para CQNMAAD. El encargo partió del estilo de Fauna of Venus, mi proyecto de animación en TikTok. Me encargué del proceso completo: storyboard, ilustración, animación cuadro por cuadro y edición de video sincronizada con la canción completa.',meta:[['Tipo','Videoclip musical · Animación 2D'],['Para','CQNMAAD'],['Formato','16:9 · 30 fps']],dur:'--:--',frames:5,clips:5,lay:'c'}
 ];
 function reelHTML(r,i){
   const fr=(dup)=>Array.from({length:r.frames},(_,j)=>{const nn=String(j+1).padStart(2,'0'),base='assets/anim/'+r.k+'-'+nn;
@@ -807,7 +848,6 @@ function reelHTML(r,i){
   return `<article class="reel ${r.lay}" id="r-${r.k}">
     <div class="r-text">
       <span class="num rn reveal">0${i+1}</span>
-      <p class="mono reveal" style="margin:0">03 — Rollo ${['I','II','III'][i]}</p>
       <p class="tracked reveal" style="margin:0">${r.t}</p>
       <p class="just sm reveal">${r.d}</p>
       <dl class="facts mono reveal">${r.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join('')}</dl>
@@ -959,10 +999,10 @@ function renderSection(s){
   const L=SECS.length,i=SECS.indexOf(s),prev=SECS[(i+L-1)%L],next=SECS[(i+1)%L];
   const lib=s.id==='editorial'?`<section class="library" id="biblioteca"><div class="fold"></div>
     <span class="blob r" style="width:40vw;height:30vw;left:20vw;top:10%"></span>
-    <div class="lib-head"><p class="script write" aria-hidden="true">Biblioteca</p><div class="reveal"><p class="tracked" style="margin:0 0 8px">Cuatro libros</p><p class="mono" style="margin:0">Abre un libro y pasa sus páginas</p></div></div>
+    <p class="mono lib-hint reveal">Abre un libro y hojéalo</p>
     <div class="shelf">${BOOKS.map((b,k)=>`<button class="book reveal${b.sq?' sq':''}" style="transition-delay:${k*.15}s" data-b="${k}"><div class="cv">${b.cover?`<figure class="ph img" style="--r:${b.sq?'1/1':'2/3'}"><img src="${b.cover}" alt="Portada de ${b.t}" loading="lazy"></figure>`:`<figure class="ph" style="--r:${b.sq?'1/1':'2/3'}" data-name="Portada · ${b.t}"></figure>`}</div><h3>${b.t}</h3><span class="mono">${b.real} páginas</span></button>`).join('')}</div></section>`
    :s.id==='animacion'?`<section class="sala">${REELS.map(reelHTML).join('')}</section>
-    <section class="credits"><p class="just sm reveal"><span class="l">Tres rollos, miles de</span><span class="l">cuadros dibujados</span><span class="l">uno por uno.</span></p></section>`
+    `
    :s.id==='digital'?`<section class="hz" id="hz"><div class="hz-pin">
 
       <div class="hz-stage"><div class="hz-track"><div class="hz-it hz-intro" data-g="0" data-l=""><div class="hi-a"><span class="num">${s.n}</span><p class="tracked">${s.t}</p><p class="intro-t">${s.intro}</p><span class="mono go-r" aria-hidden="true">Desliza →</span></div><div class="hi-b">${DIGITAL.map((p,i)=>`<button type="button" class="pli" data-go="${i}"><span class="num">${p.n}</span><span><span class="pl-t">${p.t} · ${p.y}</span><span class="mono pl-m">${p.m}</span><span class="pl-d">${p.d}</span></span></button>`).join('')}</div></div>${DIGITAL.map((p,gi)=>p.rows.flatMap(r=>r.items.map(it=>({it,r}))).map(({it,r},k)=>`<div class="hz-it${r.c==='stories'?' story':''}${k===0?' gstart':''}" style="aspect-ratio:${/story/.test(it[0])?'619/1100':/sch-post/.test(it[0])?'3/4':/postal/.test(it[0])?'4/5':'1/1'}" data-g="${gi}" data-l="${it[1]}">${shotHTML(it).replace(' reveal','')}</div>`).join('')).join('')}</div>
@@ -970,22 +1010,20 @@ function renderSection(s){
     </div></section>`
    :s.id==='personal'?`<section class="sketch">
     <span class="blob r" style="width:40vw;height:32vw;left:-8vw;top:20%"></span>
-    <div class="lib-head"><p class="script write" aria-hidden="true">Cuaderno</p><div class="reveal"><p class="tracked" style="margin:0 0 8px">Doce ilustraciones</p><p class="mono" style="margin:0">Fauna, flora y sueños lúcidos</p></div></div>
-    <div class="board">${PERSONAL.map((p,i)=>`<figure class="pin reveal"><img src="assets/personal/${p[0]}-md.webp" width="${p[2]}" height="${p[3]}" alt="${p[1]}, ilustración de Ana Pato" loading="lazy"></figure>`).join('')}</div></section>`
+        <div class="board">${PERSONAL.map((p,i)=>`<figure class="pin reveal"><img src="assets/personal/${p[0]}-md.webp" width="${p[2]}" height="${p[3]}" alt="${p[1]}, ilustración de Ana Pato" loading="lazy"></figure>`).join('')}</div></section>`
    :`<section class="soon"><p class="just sm reveal"><span class="l">La galería de esta</span><span class="l">sección está en camino.</span></p></section>`;
   const dig=s.id==='digital';
-  vSec.innerHTML=`${dig?'<h1 class="sr-only">'+s.t+'</h1>':`<section class="s-cover">
+  vSec.innerHTML=`${dig?'<h1 class="sr-only">'+s.t+'</h1>':`<section class="s-cover${s.id==='personal'?' bare':''}${s.id==='editorial'||s.id==='animacion'?' ed':''}">
     <span class="blob m" style="width:44vw;height:36vw;right:-6vw;top:-4vw"></span>
     <span class="blob w" style="width:28vw;height:24vw;left:-6vw;top:40%"></span>
     <div class="left">
       <span class="num bignum reveal">${s.n}</span>
       <p class="tracked reveal" style="margin:0">${s.t}</p>
       <p class="just sm intro reveal">${s.intro}</p>
-      <p class="mono reveal" style="margin:0">Proyectos — ${s.tags}</p>
     </div>
     ${dig?`<h1 class="sr-only">${s.t}</h1><div class="dp-index">${DIGITAL.map(p=>`<button type="button" class="reveal" data-go="dp-${p.n}"><span class="num">${p.n}</span><span><span class="tracked" style="display:block;margin:0 0 6px">${p.t} · ${p.y}</span><span class="mono">${p.m}</span><span class="dp-desc">${p.d}</span></span><span class="arr" aria-hidden="true">↓</span></button>`).join('')}</div>`
-    :`<figure class="ph cover reveal" style="--r:3/2" data-name="Portada de sección · ${s.t}"></figure>
-    <h1 class="script sword write" aria-label="${s.t}">${s.w}</h1>
+    :`${s.id==='personal'?'':`<figure class="ph cover reveal" style="--r:3/2" data-name="Portada de sección · ${s.t}"></figure>`}
+    ${s.id==='personal'||s.id==='animacion'?`<h1 class="sr-only">${s.t}</h1>`:`<h1 class="script sword write" aria-label="${s.t}">${s.w}</h1>`}
     ${STAR.replace('POS','left:calc(var(--pad) + 40px);bottom:70px')}`}
   </section>`}${lib}
   <nav class="s-nav" aria-label="secciones"><a href="#s-${prev.id}"><span class="mono">← ${prev.n}</span><span class="t">${prev.t}</span></a><a href="#s-${next.id}"><span class="mono">${next.n} →</span><span class="t">${next.t}</span></a></nav>`;
