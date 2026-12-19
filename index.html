@@ -238,6 +238,12 @@ section{position:relative}
 .card:hover .ph,.card:focus-visible .ph{transform:translateY(-8px) rotate(-1.2deg);filter:saturate(1.2) brightness(1.03)}
 .card:hover h3{letter-spacing:.06em}
 .card:hover .num{transform:translateX(8px)}
+.card h3,.card h3+.mono{text-align:center}
+/* invitación a tocar: la primera ilustración del índice da un saltito cada tanto */
+.cards li:first-child .ph.sticker img{animation:tapme 3.2s ease-in-out 1.2s infinite;transform-origin:50% 85%}
+.cards li:first-child .card:hover .ph.sticker img,.cards li:first-child .card:focus-visible .ph.sticker img{animation:none}
+@keyframes tapme{0%,62%,100%{translate:0 0;rotate:0deg;scale:1}68%{translate:0 -10px;rotate:-5deg;scale:1.04}74%{translate:0 0;rotate:3deg;scale:.98}80%{translate:0 -5px;rotate:-2deg;scale:1.02}86%{translate:0 0;rotate:0deg;scale:1}}
+@media (prefers-reduced-motion:reduce){.cards li:first-child .ph.sticker img{animation:none}}
 
 /* ——— about ——— */
 .about{padding:130px var(--pad) 210px;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--pad)*2);overflow:hidden}
@@ -840,7 +846,7 @@ figure.shot{margin:0}
 {
 const SECS=[
  {id:'editorial',thumb:'assets/indice/flor.webp',n:'01',t:'Ilustración editorial',w:'Editorial',tags:'Portadas · interiores · libros',intro:'Ilustraciones que acompañan palabras: portadas, interiores y libros pensados como objetos que se abren despacio, página por página.'},
- {id:'digital',n:'02',t:'Contenido digital',w:'Digital',tags:'ENMICE · merch',intro:'Del feed al cielo: piezas digitales y piezas impresas que llevan la esencia de ENMICE y su pasión por el espacio.'},
+ {id:'digital',thumb:'assets/indice/pez.webp',n:'02',t:'Contenido digital',w:'Digital',tags:'ENMICE · merch',intro:'Del feed al cielo: piezas digitales y piezas impresas que llevan la esencia de ENMICE y su pasión por el espacio.'},
  {id:'animacion',n:'03',thumb:'assets/indice/conejo.webp?v=2',t:'Animación y video',w:'Animación',tags:'Animatic · Ilustral · Animación 2D',intro:'Proyectos de video que unen la animación 2D cuadro por cuadro con la edición. Acompaño cada pieza de principio a fin, desde el storyboard y el animatic hasta el montaje final, cuidando el ritmo, la narrativa visual y la sincronía con la música.'},
  {id:'personal',n:'04',t:'Ilustración personal',w:'Personal',tags:'Fauna · flora · sueño lúcido',intro:'Fauna, flora y sueños lúcidos: lo que dibujo cuando nadie me lo pide.'}
 ];
